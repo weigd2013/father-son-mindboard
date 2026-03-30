@@ -5,6 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>父子工程思维画板</title>
     <style>
+        :root {
+            --bg-start: #5c7cfa;
+            --bg-end: #8b5cf6;
+            --surface: #f7f8fc;
+            --panel: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --primary: #5b6def;
+            --primary-strong: #3b4edb;
+            --secondary: #111827;
+            --dad: #3b82f6;
+            --son: #f59e0b;
+            --border: #e5e7eb;
+            --shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -12,10 +28,13 @@
         }
         
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(1200px 600px at 10% 10%, rgba(255,255,255,0.18), transparent),
+                        radial-gradient(1000px 500px at 90% 0%, rgba(255,255,255,0.16), transparent),
+                        linear-gradient(135deg, var(--bg-start), var(--bg-end));
             min-height: 100vh;
-            padding: 20px;
+            padding: 16px;
+            color: var(--text);
         }
         
         .container {
@@ -25,57 +44,77 @@
         
         /* 顶部标题栏 */
         .header {
-            background: white;
-            border-radius: 16px;
-            padding: 20px 30px;
+            background: var(--panel);
+            border-radius: 20px;
+            padding: 20px 24px;
             margin-bottom: 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            gap: 16px;
+            box-shadow: var(--shadow);
         }
         
+        .header-title {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
         .header h1 {
-            font-size: 24px;
-            color: #333;
+            font-size: 26px;
+            color: var(--text);
+            letter-spacing: 0.5px;
         }
         
         .header h1 span {
-            color: #667eea;
+            color: var(--primary);
+        }
+
+        .header-subtitle {
+            font-size: 14px;
+            color: var(--muted);
         }
         
         .header-actions {
             display: flex;
             gap: 12px;
+            flex-wrap: wrap;
         }
         
         .btn {
-            padding: 10px 20px;
+            padding: 11px 18px;
             border: none;
             border-radius: 8px;
             cursor: pointer;
             font-size: 14px;
             font-weight: 500;
             transition: all 0.3s;
+            min-height: 44px;
         }
         
         .btn-primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--bg-end) 100%);
             color: white;
         }
         
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 10px 18px rgba(91, 109, 239, 0.35);
         }
         
         .btn-secondary {
-            background: #f5f5f5;
-            color: #666;
+            background: #f3f4f6;
+            color: #4b5563;
         }
         
         .btn-secondary:hover {
-            background: #e0e0e0;
+            background: #e5e7eb;
+        }
+
+        .btn:focus-visible {
+            outline: 3px solid rgba(91, 109, 239, 0.35);
+            outline-offset: 2px;
         }
         
         /* 主体布局 */
@@ -83,22 +122,23 @@
             display: grid;
             grid-template-columns: 300px 1fr;
             gap: 20px;
+            align-items: stretch;
         }
         
         /* 左侧引导面板 */
         .guide-panel {
-            background: white;
-            border-radius: 16px;
+            background: var(--panel);
+            border-radius: 20px;
             padding: 24px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            box-shadow: var(--shadow);
         }
         
         .guide-panel h2 {
             font-size: 18px;
-            color: #333;
+            color: var(--text);
             margin-bottom: 16px;
             padding-bottom: 12px;
-            border-bottom: 2px solid #667eea;
+            border-bottom: 2px solid rgba(91, 109, 239, 0.2);
         }
         
         .guide-section {
@@ -107,24 +147,30 @@
         
         .guide-section h3 {
             font-size: 14px;
-            color: #667eea;
+            color: var(--primary);
             margin-bottom: 12px;
+        }
+
+        .guide-step-label {
+            color: var(--muted);
+            font-weight: 500;
+            margin-left: 6px;
         }
         
         .guide-question {
-            background: #f8f9ff;
+            background: #f7f8ff;
             padding: 12px;
             border-radius: 8px;
             margin-bottom: 8px;
             font-size: 14px;
-            color: #555;
+            color: #4b5563;
             cursor: pointer;
             transition: all 0.3s;
-            border-left: 3px solid #667eea;
+            border-left: 3px solid rgba(91, 109, 239, 0.6);
         }
         
         .guide-question:hover {
-            background: #eef0ff;
+            background: #eef2ff;
             transform: translateX(4px);
         }
         
@@ -137,7 +183,7 @@
         
         /* 角色切换 */
         .role-switch {
-            background: #f5f5f5;
+            background: #f3f4f6;
             padding: 16px;
             border-radius: 12px;
             margin-bottom: 20px;
@@ -157,34 +203,41 @@
         
         .role-btn {
             flex: 1;
-            padding: 10px;
-            border: 2px solid #ddd;
+            padding: 11px;
+            border: 2px solid var(--border);
             border-radius: 8px;
-            background: white;
+            background: var(--panel);
             cursor: pointer;
             font-size: 14px;
             transition: all 0.3s;
+            min-height: 44px;
         }
         
         .role-btn.active-dad {
-            border-color: #4a90d9;
-            background: #e8f2ff;
-            color: #4a90d9;
+            border-color: var(--dad);
+            background: #e8f1ff;
+            color: var(--dad);
         }
         
         .role-btn.active-son {
-            border-color: #f5a623;
-            background: #fff8e8;
-            color: #f5a623;
+            border-color: var(--son);
+            background: #fff5e6;
+            color: var(--son);
+        }
+
+        .role-btn:focus-visible {
+            outline: 3px solid rgba(91, 109, 239, 0.35);
+            outline-offset: 2px;
         }
         
         /* 右侧画板 */
         .canvas-area {
-            background: white;
-            border-radius: 16px;
+            background: var(--panel);
+            border-radius: 20px;
             padding: 24px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-            min-height: 600px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
         }
         
         .canvas-header {
@@ -198,57 +251,94 @@
         
         .canvas-header h2 {
             font-size: 18px;
-            color: #333;
+            color: var(--text);
         }
         
         .canvas-toolbar {
             display: flex;
             gap: 8px;
+            align-items: center;
+        }
+
+        .canvas-status {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .status-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            background: #f3f4f6;
+            color: #4b5563;
+        }
+
+        .status-chip strong {
+            color: var(--text);
+            font-weight: 600;
         }
         
         .tool-btn {
             width: 36px;
             height: 36px;
-            border: 1px solid #ddd;
+            border: 1px solid var(--border);
             border-radius: 8px;
-            background: white;
+            background: var(--panel);
             cursor: pointer;
             font-size: 18px;
             transition: all 0.2s;
         }
         
         .tool-btn:hover {
-            background: #f5f5f5;
+            background: #f3f4f6;
         }
         
         .tool-btn.active {
-            background: #667eea;
+            background: var(--primary);
             color: white;
-            border-color: #667eea;
+            border-color: var(--primary);
+        }
+
+        .tool-btn:focus-visible {
+            outline: 3px solid rgba(91, 109, 239, 0.35);
+            outline-offset: 2px;
         }
         
         /* 思维树画布 */
         .tree-canvas {
             position: relative;
-            min-height: 500px;
-            background: #fafafa;
+            min-height: 360px;
+            background: var(--surface);
             border-radius: 12px;
             padding: 40px;
             overflow: auto;
+            flex: 1;
+        }
+
+        .tree-content {
+            position: relative;
+            min-height: 100%;
+            min-width: 100%;
         }
         
         /* 树节点 */
         .tree-node {
             position: absolute;
-            background: white;
-            border: 2px solid #ddd;
+            background: var(--panel);
+            border: 2px solid var(--border);
             border-radius: 12px;
             padding: 16px 20px;
             min-width: 160px;
             max-width: 240px;
             cursor: move;
             user-select: none;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            touch-action: none;
+            box-shadow: 0 10px 18px rgba(15, 23, 42, 0.1);
             transition: box-shadow 0.2s;
         }
         
@@ -257,16 +347,16 @@
         }
         
         .tree-node.selected {
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(91, 109, 239, 0.25);
         }
         
         .tree-node.dad-node {
-            border-left: 4px solid #4a90d9;
+            border-left: 4px solid var(--dad);
         }
         
         .tree-node.son-node {
-            border-left: 4px solid #f5a623;
+            border-left: 4px solid var(--son);
         }
         
         .node-role {
@@ -278,13 +368,13 @@
         }
         
         .node-role.dad {
-            background: #e8f2ff;
-            color: #4a90d9;
+            background: #e8f1ff;
+            color: var(--dad);
         }
         
         .node-role.son {
-            background: #fff8e8;
-            color: #f5a623;
+            background: #fff5e6;
+            color: var(--son);
         }
         
         .node-text {
@@ -318,7 +408,7 @@
         }
         
         .node-action-btn.add {
-            background: #667eea;
+            background: var(--primary);
             color: white;
         }
         
@@ -338,7 +428,7 @@
         }
         
         .connection-line {
-            stroke: #ccc;
+            stroke: #c7cbd6;
             stroke-width: 2;
             fill: none;
         }
@@ -362,7 +452,7 @@
         }
         
         .modal {
-            background: white;
+            background: var(--panel);
             border-radius: 16px;
             padding: 24px;
             width: 400px;
@@ -371,24 +461,31 @@
         
         .modal h3 {
             font-size: 18px;
-            color: #333;
+            color: var(--text);
             margin-bottom: 16px;
         }
         
+        .modal-hint {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 12px;
+        }
+
         .modal textarea {
             width: 100%;
             height: 100px;
-            border: 1px solid #ddd;
+            border: 1px solid var(--border);
             border-radius: 8px;
             padding: 12px;
             font-size: 14px;
             resize: none;
             margin-bottom: 16px;
+            background: #f9fafb;
         }
         
         .modal textarea:focus {
             outline: none;
-            border-color: #667eea;
+            border-color: var(--primary);
         }
         
         .modal-actions {
@@ -419,7 +516,7 @@
         
         /* 工程思维流程提示 */
         .process-hint {
-            background: linear-gradient(135deg, #667eea20 0%, #764ba220 100%);
+            background: linear-gradient(135deg, rgba(91, 109, 239, 0.16) 0%, rgba(139, 92, 246, 0.16) 100%);
             border-radius: 12px;
             padding: 16px;
             margin-bottom: 16px;
@@ -441,11 +538,21 @@
             font-size: 12px;
             color: #666;
         }
+
+        .process-step.clickable {
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .process-step.clickable:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 12px rgba(91, 109, 239, 0.15);
+        }
         
         .process-step .step-num {
             width: 20px;
             height: 20px;
-            background: #667eea;
+            background: var(--primary);
             color: white;
             border-radius: 50%;
             display: flex;
@@ -456,13 +563,13 @@
         }
         
         .process-step.active {
-            background: #667eea;
+            background: var(--primary);
             color: white;
         }
         
         .process-step.active .step-num {
             background: white;
-            color: #667eea;
+            color: var(--primary);
         }
         
         /* 示例项目按钮 */
@@ -474,17 +581,18 @@
             display: block;
             width: 100%;
             padding: 12px;
-            background: #f8f9ff;
-            border: 1px dashed #667eea;
+            background: #f7f8ff;
+            border: 1px dashed rgba(91, 109, 239, 0.5);
             border-radius: 8px;
             margin-bottom: 8px;
             text-align: left;
             cursor: pointer;
             transition: all 0.3s;
+            min-height: 44px;
         }
         
         .example-btn:hover {
-            background: #eef0ff;
+            background: #eef2ff;
         }
         
         .example-btn strong {
@@ -496,13 +604,56 @@
         .example-btn small {
             color: #999;
         }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .canvas-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .canvas-toolbar {
+                flex-wrap: wrap;
+            }
+
+            .tree-canvas {
+                min-height: 320px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 12px;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .tree-canvas {
+                min-height: 420px;
+                padding: 24px;
+            }
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <!-- 顶部标题栏 -->
         <div class="header">
-            <h1>🛠️ <span>父子工程思维画板</span></h1>
+            <div class="header-title">
+                <h1>🛠️ <span>父子工程思维画板</span></h1>
+                <p class="header-subtitle">让父亲更会引导，让孩子更会思考</p>
+            </div>
             <div class="header-actions">
                 <button class="btn btn-secondary" onclick="clearCanvas()">清空画板</button>
                 <button class="btn btn-secondary" onclick="exportImage()">导出图片</button>
@@ -528,23 +679,23 @@
                 <!-- 工程思维流程 -->
                 <div class="process-hint">
                     <div class="process-steps">
-                        <div class="process-step active">
+                        <div class="process-step clickable active" onclick="setStep('discover')" data-step="discover">
                             <span class="step-num">1</span>
                             <span>发现问题</span>
                         </div>
-                        <div class="process-step">
+                        <div class="process-step clickable" onclick="setStep('breakdown')" data-step="breakdown">
                             <span class="step-num">2</span>
                             <span>拆解问题</span>
                         </div>
-                        <div class="process-step">
+                        <div class="process-step clickable" onclick="setStep('plan')" data-step="plan">
                             <span class="step-num">3</span>
                             <span>设计方案</span>
                         </div>
-                        <div class="process-step">
+                        <div class="process-step clickable" onclick="setStep('build')" data-step="build">
                             <span class="step-num">4</span>
                             <span>动手实现</span>
                         </div>
-                        <div class="process-step">
+                        <div class="process-step clickable" onclick="setStep('test')" data-step="test">
                             <span class="step-num">5</span>
                             <span>测试优化</span>
                         </div>
@@ -553,62 +704,14 @@
                 
                 <!-- 爸爸的引导问题 -->
                 <div class="guide-section" id="dadGuide">
-                    <h3>👨 爸爸可以这样问：</h3>
-                    
-                    <div class="guide-question" onclick="addGuideText('你觉得这个问题最难点在哪里？')">
-                        💬 "你觉得这个问题最难点在哪里？"
-                        <small>帮孩子聚焦核心问题</small>
-                    </div>
-                    
-                    <div class="guide-question" onclick="addGuideText('如果能把它分成几个小问题，你会怎么分？')">
-                        💬 "如果能把它分成几个小问题，你会怎么分？"
-                        <small>引导拆解思维</small>
-                    </div>
-                    
-                    <div class="guide-question" onclick="addGuideText('我们先做哪一步比较好？为什么？')">
-                        💬 "我们先做哪一步比较好？为什么？"
-                        <small>培养优先级判断</small>
-                    </div>
-                    
-                    <div class="guide-question" onclick="addGuideText('如果做错了怎么办？有没有备选方案？')">
-                        💬 "如果做错了怎么办？有没有备选方案？"
-                        <small>培养容错思维</small>
-                    </div>
-                    
-                    <div class="guide-question" onclick="addGuideText('你觉得你刚才做得最好的是什么？')">
-                        💬 "你觉得你刚才做得最好的是什么？"
-                        <small>强化成就感</small>
-                    </div>
+                    <h3>👨 爸爸可以这样问：<span class="guide-step-label" id="dadStepLabel">发现问题</span></h3>
+                    <div id="dadQuestions"></div>
                 </div>
                 
                 <!-- 孩子的引导问题 -->
                 <div class="guide-section" id="sonGuide" style="display: none;">
-                    <h3>👦 孩子可以这样想：</h3>
-                    
-                    <div class="guide-question" onclick="addGuideText('我想解决的问题是...')">
-                        💡 "我想解决的问题是..."
-                        <small>清晰表达目标</small>
-                    </div>
-                    
-                    <div class="guide-question" onclick="addGuideText('我需要的材料/工具有...')">
-                        💡 "我需要的材料/工具有..."
-                        <small>规划资源</small>
-                    </div>
-                    
-                    <div class="guide-question" onclick="addGuideText('第一步我要做的是...')">
-                        💡 "第一步我要做的是..."
-                        <small>开始行动</small>
-                    </div>
-                    
-                    <div class="guide-question" onclick="addGuideText('我遇到了一个问题，我打算这样解决...')">
-                        💡 "我遇到了一个问题，我打算这样解决..."
-                        <small>主动思考</small>
-                    </div>
-                    
-                    <div class="guide-question" onclick="addGuideText('我做到了！下一步我想...')">
-                        💡 "我做到了！下一步我想..."
-                        <small>持续推进</small>
-                    </div>
+                    <h3>👦 孩子可以这样想：<span class="guide-step-label" id="sonStepLabel">发现问题</span></h3>
+                    <div id="sonQuestions"></div>
                 </div>
                 
                 <!-- 示例项目 -->
@@ -626,6 +729,14 @@
                         <strong>🌉 承重桥梁</strong>
                         <small>结构力学项目</small>
                     </button>
+                    <button class="example-btn" onclick="loadExample('light')">
+                        <strong>💡 自动感应灯</strong>
+                        <small>生活自动化项目</small>
+                    </button>
+                    <button class="example-btn" onclick="loadExample('water')">
+                        <strong>💧 雨水收集装置</strong>
+                        <small>环保工程项目</small>
+                    </button>
                 </div>
             </div>
             
@@ -633,18 +744,24 @@
             <div class="canvas-area">
                 <div class="canvas-header">
                     <h2>🎨 问题拆解画板</h2>
+                    <div class="canvas-status">
+                        <span class="status-chip">当前角色：<strong id="roleStatus">爸爸</strong></span>
+                        <span class="status-chip">当前工具：<strong id="toolStatus">移动</strong></span>
+                    </div>
                     <div class="canvas-toolbar">
-                        <button class="tool-btn active" onclick="setTool('move')" title="移动节点">✋</button>
-                        <button class="tool-btn" onclick="setTool('add')" title="添加节点">➕</button>
-                        <button class="tool-btn" onclick="setTool('connect')" title="连接节点">🔗</button>
-                        <button class="tool-btn" onclick="zoomIn()" title="放大">🔍+</button>
-                        <button class="tool-btn" onclick="zoomOut()" title="缩小">🔍-</button>
+                        <button class="tool-btn active" onclick="setTool('move')" title="移动节点" aria-label="移动节点">✋</button>
+                        <button class="tool-btn" onclick="setTool('add')" title="添加节点" aria-label="添加节点">➕</button>
+                        <button class="tool-btn" onclick="setTool('connect')" title="连接节点" aria-label="连接节点">🔗</button>
+                        <button class="tool-btn" onclick="zoomIn()" title="放大" aria-label="放大">🔍+</button>
+                        <button class="tool-btn" onclick="zoomOut()" title="缩小" aria-label="缩小">🔍-</button>
                     </div>
                 </div>
                 
                 <div class="tree-canvas" id="treeCanvas">
-                    <svg class="connections-svg" id="connectionsSvg"></svg>
-                    <!-- 节点会动态添加到这里 -->
+                    <div class="tree-content" id="treeContent">
+                        <svg class="connections-svg" id="connectionsSvg"></svg>
+                        <!-- 节点会动态添加到这里 -->
+                    </div>
                 </div>
             </div>
         </div>
@@ -654,6 +771,7 @@
     <div class="modal-overlay" id="modalOverlay">
         <div class="modal">
             <h3 id="modalTitle">添加新节点</h3>
+            <p class="modal-hint">用一句话描述你正在思考的内容</p>
             <textarea id="nodeInput" placeholder="输入内容..."></textarea>
             <div class="modal-actions">
                 <button class="btn btn-secondary" onclick="closeModal()">取消</button>
@@ -674,11 +792,96 @@
         let selectedNode = null;
         let nodeIdCounter = 0;
         let connectFromNode = null;
+        let currentStep = 'discover';
+        let canvasScale = 1;
+
+        const stepLabels = {
+            discover: '发现问题',
+            breakdown: '拆解问题',
+            plan: '设计方案',
+            build: '动手实现',
+            test: '测试优化'
+        };
+
+        const stepGuides = {
+            discover: {
+                dad: [
+                    { text: '你觉得这个问题最难点在哪里？', hint: '帮孩子聚焦核心问题' },
+                    { text: '这个问题发生在什么情境？', hint: '明确问题的范围' },
+                    { text: '你最想先解决哪一部分？', hint: '锁定切入点' }
+                ],
+                son: [
+                    { text: '我想解决的问题是...', hint: '清晰表达目标' },
+                    { text: '这个问题对我有什么影响？', hint: '理解问题意义' },
+                    { text: '我希望最后达到什么效果？', hint: '明确结果' }
+                ]
+            },
+            breakdown: {
+                dad: [
+                    { text: '如果能把它分成几个小问题，你会怎么分？', hint: '引导拆解思维' },
+                    { text: '哪些问题可以先做？', hint: '建立优先顺序' },
+                    { text: '哪些问题需要一起考虑？', hint: '发现依赖关系' }
+                ],
+                son: [
+                    { text: '我把问题分成...', hint: '列出子问题' },
+                    { text: '我先解决...', hint: '确定先后顺序' },
+                    { text: '它们之间的关系是...', hint: '说明因果关系' }
+                ]
+            },
+            plan: {
+                dad: [
+                    { text: '我们先做哪一步比较好？为什么？', hint: '培养优先级判断' },
+                    { text: '需要哪些材料/工具？', hint: '准备资源清单' },
+                    { text: '怎么判断做到位？', hint: '设定标准' }
+                ],
+                son: [
+                    { text: '我的计划是...', hint: '说出步骤' },
+                    { text: '我需要的材料/工具有...', hint: '规划资源' },
+                    { text: '完成的标准是...', hint: '设定目标' }
+                ]
+            },
+            build: {
+                dad: [
+                    { text: '第一步怎么做？', hint: '引导启动行动' },
+                    { text: '做的时候要注意什么？', hint: '降低出错风险' },
+                    { text: '需要谁来帮忙？', hint: '合理分工协作' }
+                ],
+                son: [
+                    { text: '第一步我要做的是...', hint: '开始行动' },
+                    { text: '我现在做到这里...', hint: '记录进度' },
+                    { text: '我需要帮助的地方是...', hint: '提出需求' }
+                ]
+            },
+            test: {
+                dad: [
+                    { text: '怎么验证有效？', hint: '建立测试方式' },
+                    { text: '哪里还能改进？', hint: '推动优化思维' },
+                    { text: '如果做错了怎么办？有没有备选方案？', hint: '培养容错思维' }
+                ],
+                son: [
+                    { text: '我来试一试...', hint: '动手验证' },
+                    { text: '结果是...', hint: '反馈测试结果' },
+                    { text: '我想再改进...', hint: '持续优化' }
+                ]
+            }
+        };
+        const stepRootPrompts = {
+            discover: '今天我们怎样发现问题？',
+            breakdown: '今天我们应该怎样拆解问题？',
+            plan: '今天我们如何设计方案？',
+            build: '今天我们如何动手实现？',
+            test: '今天我们怎样测试优化？'
+        };
         
         // 初始化
         document.addEventListener('DOMContentLoaded', () => {
-            // 添加根节点
-            addNode(400, 50, '我们想解决的问题是什么？', 'dad', null, true);
+            const loaded = loadProject();
+            if (!loaded) {
+                addNode(400, 50, stepRootPrompts[currentStep], 'dad', null, true);
+            }
+            updateStatus();
+            setStep(currentStep);
+            applyCanvasZoom();
         });
         
         // 设置角色
@@ -698,6 +901,66 @@
                 document.getElementById('dadGuide').style.display = 'none';
                 document.getElementById('sonGuide').style.display = 'block';
             }
+            renderGuideQuestions();
+            updateStatus();
+        }
+
+        function setStep(step) {
+            currentStep = step;
+            document.querySelectorAll('.process-step').forEach(item => {
+                item.classList.toggle('active', item.dataset.step === step);
+            });
+            updateRootPrompt();
+            renderGuideQuestions();
+            if (step === 'breakdown') {
+                const canvas = document.querySelector('.canvas-area');
+                if (canvas) {
+                    canvas.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        }
+
+        function updateRootPrompt() {
+            const root = nodes.find(node => node.isRoot);
+            if (!root) return;
+            const promptList = Object.values(stepRootPrompts);
+            if (root.text !== '我们想解决的问题是什么？' && !promptList.includes(root.text)) return;
+            const nextText = stepRootPrompts[currentStep] || stepRootPrompts.discover;
+            if (root.text === nextText) return;
+            root.text = nextText;
+            const nodeEl = document.querySelector(`#node-${root.id} .node-text`);
+            if (nodeEl) {
+                nodeEl.textContent = nextText;
+            }
+        }
+
+        function renderGuideQuestions() {
+            const guide = stepGuides[currentStep] || stepGuides.discover;
+            const dadContainer = document.getElementById('dadQuestions');
+            const sonContainer = document.getElementById('sonQuestions');
+            const dadLabel = document.getElementById('dadStepLabel');
+            const sonLabel = document.getElementById('sonStepLabel');
+            const labelText = stepLabels[currentStep] || stepLabels.discover;
+            
+            if (dadLabel) dadLabel.textContent = labelText;
+            if (sonLabel) sonLabel.textContent = labelText;
+            if (dadContainer) fillGuideContainer(dadContainer, guide.dad, '💬');
+            if (sonContainer) fillGuideContainer(sonContainer, guide.son, '💡');
+        }
+
+        function fillGuideContainer(container, items, icon) {
+            container.innerHTML = '';
+            items.forEach(item => {
+                const question = document.createElement('div');
+                question.className = 'guide-question';
+                question.addEventListener('click', () => addGuideText(item.text));
+                const textNode = document.createTextNode(`${icon} "${item.text}"`);
+                const small = document.createElement('small');
+                small.textContent = item.hint;
+                question.appendChild(textNode);
+                question.appendChild(small);
+                container.appendChild(question);
+            });
         }
         
         // 设置工具
@@ -715,6 +978,7 @@
                 connectFromNode = null;
                 showToast('点击第一个节点开始连线');
             }
+            updateStatus();
         }
         
         // 添加节点
@@ -742,7 +1006,7 @@
         
         // 渲染节点
         function renderNode(node) {
-            const canvas = document.getElementById('treeCanvas');
+            const canvas = document.getElementById('treeContent');
             
             const nodeEl = document.createElement('div');
             nodeEl.className = `tree-node ${node.role}-node`;
@@ -761,17 +1025,24 @@
             
             // 拖拽功能
             let isDragging = false;
-            let startX, startY, startLeft, startTop;
+            let startX, startY, startLeft, startTop, activePointerId;
             
-            nodeEl.addEventListener('mousedown', (e) => {
+            nodeEl.addEventListener('pointerdown', (e) => {
                 if (e.target.classList.contains('node-action-btn')) return;
                 
                 if (currentTool === 'connect') {
                     handleConnect(node.id);
                     return;
                 }
+
+                if (currentTool === 'add') {
+                    addChildNode(node.id);
+                    return;
+                }
                 
                 isDragging = true;
+                activePointerId = e.pointerId;
+                nodeEl.setPointerCapture(activePointerId);
                 startX = e.clientX;
                 startY = e.clientY;
                 startLeft = node.x;
@@ -783,8 +1054,8 @@
                 selectedNode = node;
             });
             
-            document.addEventListener('mousemove', (e) => {
-                if (!isDragging) return;
+            document.addEventListener('pointermove', (e) => {
+                if (!isDragging || e.pointerId !== activePointerId) return;
                 
                 const dx = e.clientX - startX;
                 const dy = e.clientY - startY;
@@ -798,8 +1069,10 @@
                 renderConnections();
             });
             
-            document.addEventListener('mouseup', () => {
+            document.addEventListener('pointerup', (e) => {
+                if (e.pointerId !== activePointerId) return;
                 isDragging = false;
+                activePointerId = null;
             });
             
             canvas.appendChild(nodeEl);
@@ -826,8 +1099,7 @@
         // 渲染连接线
         function renderConnections() {
             const svg = document.getElementById('connectionsSvg');
-            const canvas = document.getElementById('treeCanvas');
-            const rect = canvas.getBoundingClientRect();
+            const canvas = document.getElementById('treeContent');
             
             svg.innerHTML = '';
             svg.setAttribute('width', canvas.scrollWidth);
@@ -926,8 +1198,20 @@
         
         // 添加引导文本
         function addGuideText(text) {
-            document.getElementById('nodeInput').value = text;
             openModal('编辑内容');
+            document.getElementById('nodeInput').value = text;
+        }
+
+        function updateStatus() {
+            const roleStatus = document.getElementById('roleStatus');
+            const toolStatus = document.getElementById('toolStatus');
+            if (roleStatus) {
+                roleStatus.textContent = currentRole === 'dad' ? '爸爸' : '孩子';
+            }
+            if (toolStatus) {
+                const map = { move: '移动', add: '添加', connect: '连接' };
+                toolStatus.textContent = map[currentTool] || '移动';
+            }
         }
         
         // 清空画板
@@ -936,17 +1220,14 @@
                 nodes = [];
                 connections = [];
                 nodeIdCounter = 0;
-                document.getElementById('treeCanvas').innerHTML = '<svg class="connections-svg" id="connectionsSvg"></svg>';
-                addNode(400, 50, '我们想解决的问题是什么？', 'dad', null, true);
+                document.getElementById('treeCanvas').innerHTML = '<div class="tree-content" id="treeContent"><svg class="connections-svg" id="connectionsSvg"></svg></div>';
+                addNode(400, 50, stepRootPrompts[currentStep], 'dad', null, true);
                 showToast('画板已清空');
             }
         }
         
-        // 导出图片
-        function exportImage() {
-            showToast('正在生成图片...');
-            
-            // 简单导出为文本
+        // 导出文本
+        function exportText() {
             let text = '【父子工程思维画板】\n\n';
             
             function printNode(node, indent = 0) {
@@ -961,16 +1242,130 @@
             const root = nodes.find(n => n.isRoot);
             if (root) printNode(root);
             
-            // 下载文本
             const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
             const url = URL.createObjectURL(blob);
+            downloadFile(url, `思维画板_${new Date().toLocaleDateString()}.txt`);
+            URL.revokeObjectURL(url);
+        }
+
+        function escapeSvg(value) {
+            return String(value)
+                .replaceAll('&', '&amp;')
+                .replaceAll('<', '&lt;')
+                .replaceAll('>', '&gt;')
+                .replaceAll('"', '&quot;')
+                .replaceAll("'", '&#39;');
+        }
+
+        function buildExportSvg() {
+            const padding = 40;
+            let minX = Infinity;
+            let minY = Infinity;
+            let maxX = -Infinity;
+            let maxY = -Infinity;
+            
+            nodes.forEach(node => {
+                const el = document.getElementById(`node-${node.id}`);
+                if (!el) return;
+                const width = el.offsetWidth;
+                const height = el.offsetHeight;
+                minX = Math.min(minX, node.x);
+                minY = Math.min(minY, node.y);
+                maxX = Math.max(maxX, node.x + width);
+                maxY = Math.max(maxY, node.y + height);
+            });
+            
+            if (minX === Infinity) return null;
+            
+            const width = maxX - minX + padding * 2;
+            const height = maxY - minY + padding * 2;
+            const offsetX = padding - minX;
+            const offsetY = padding - minY;
+            
+            const svgParts = [];
+            svgParts.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">`);
+            svgParts.push(`<rect width="100%" height="100%" fill="#ffffff" />`);
+            
+            connections.forEach(conn => {
+                const fromNode = nodes.find(n => n.id === conn.from);
+                const toNode = nodes.find(n => n.id === conn.to);
+                if (!fromNode || !toNode) return;
+                const fromEl = document.getElementById(`node-${fromNode.id}`);
+                const toEl = document.getElementById(`node-${toNode.id}`);
+                if (!fromEl || !toEl) return;
+                const x1 = fromNode.x + fromEl.offsetWidth / 2 + offsetX;
+                const y1 = fromNode.y + fromEl.offsetHeight + offsetY;
+                const x2 = toNode.x + toEl.offsetWidth / 2 + offsetX;
+                const y2 = toNode.y + offsetY;
+                const midY = (y1 + y2) / 2;
+                svgParts.push(`<path d="M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}" stroke="#c7cbd6" stroke-width="2" fill="none" />`);
+            });
+            
+            nodes.forEach(node => {
+                const el = document.getElementById(`node-${node.id}`);
+                if (!el) return;
+                const width = el.offsetWidth;
+                const height = el.offsetHeight;
+                const x = node.x + offsetX;
+                const y = node.y + offsetY;
+                const roleColor = node.role === 'dad' ? '#3b82f6' : '#f59e0b';
+                const roleText = node.role === 'dad' ? '👨 爸爸' : '👦 孩子';
+                const lines = node.text.split('\n').map(line => escapeSvg(line));
+                
+                svgParts.push(`<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="12" ry="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="2" />`);
+                svgParts.push(`<rect x="${x}" y="${y}" width="4" height="${height}" rx="12" ry="12" fill="${roleColor}" />`);
+                svgParts.push(`<rect x="${x + 12}" y="${y + 10}" width="70" height="18" rx="9" ry="9" fill="${node.role === 'dad' ? '#e8f1ff' : '#fff5e6'}" />`);
+                svgParts.push(`<text x="${x + 18}" y="${y + 23}" font-size="11" fill="${roleColor}" font-family="PingFang SC, Microsoft YaHei, sans-serif">${escapeSvg(roleText)}</text>`);
+                
+                const textStartY = y + 50;
+                lines.forEach((line, index) => {
+                    const lineY = textStartY + index * 18;
+                    svgParts.push(`<text x="${x + 16}" y="${lineY}" font-size="14" fill="#1f2937" font-family="PingFang SC, Microsoft YaHei, sans-serif">${line}</text>`);
+                });
+            });
+            
+            svgParts.push('</svg>');
+            return svgParts.join('');
+        }
+
+        // 导出图片
+        function exportImage() {
+            showToast('正在生成图片...');
+            const svg = buildExportSvg();
+            if (!svg) {
+                showToast('没有可导出的内容');
+                return;
+            }
+            
+            const svgBlob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+            const svgUrl = URL.createObjectURL(svgBlob);
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                canvas.width = img.width;
+                canvas.height = img.height;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0);
+                const pngUrl = canvas.toDataURL('image/png');
+                downloadFile(pngUrl, `思维画板_${new Date().toLocaleDateString()}.png`);
+                URL.revokeObjectURL(svgUrl);
+                showToast('导出成功！');
+            };
+            img.onerror = () => {
+                URL.revokeObjectURL(svgUrl);
+                exportText();
+                showToast('图片导出失败，已导出文本');
+            };
+            img.src = svgUrl;
+        }
+
+        function downloadFile(url, filename) {
             const a = document.createElement('a');
             a.href = url;
-            a.download = `思维画板_${new Date().toLocaleDateString()}.txt`;
+            a.download = filename;
             a.click();
-            URL.revokeObjectURL(url);
-            
-            showToast('导出成功！');
         }
         
         // 保存项目
@@ -978,6 +1373,32 @@
             const project = { nodes, connections, nodeIdCounter };
             localStorage.setItem('mindboard_project', JSON.stringify(project));
             showToast('项目已保存到本地');
+        }
+
+        function loadProject() {
+            const raw = localStorage.getItem('mindboard_project');
+            if (!raw) return false;
+            let project;
+            try {
+                project = JSON.parse(raw);
+            } catch (error) {
+                return false;
+            }
+            if (!project || !Array.isArray(project.nodes)) return false;
+            const shouldLoad = confirm('检测到已保存项目，是否加载？');
+            if (!shouldLoad) return false;
+            
+            nodes = project.nodes;
+            connections = Array.isArray(project.connections) ? project.connections : [];
+            nodeIdCounter = Number.isInteger(project.nodeIdCounter)
+                ? project.nodeIdCounter
+                : Math.max(0, ...nodes.map(n => n.id)) + 1;
+            
+            document.getElementById('treeCanvas').innerHTML = '<div class="tree-content" id="treeContent"><svg class="connections-svg" id="connectionsSvg"></svg></div>';
+            nodes.forEach(node => renderNode(node));
+            renderConnections();
+            showToast('已加载保存项目');
+            return true;
         }
         
         // 加载示例项目
@@ -1002,6 +1423,22 @@
                 addNode(150, 150, '桥要多长多宽？', 'dad', 0);
                 addNode(350, 150, '用什么材料？', 'dad', 0);
                 addNode(550, 150, '怎么测试承重？', 'dad', 0);
+            } else if (type === 'light') {
+                addNode(400, 50, '💡 问题：如何做一个自动感应灯？', 'dad', null, true);
+                addNode(150, 150, '需要什么传感器？', 'dad', 0);
+                addNode(350, 150, '电路怎么连？', 'dad', 0);
+                addNode(550, 150, '怎么测试效果？', 'dad', 0);
+                addNode(150, 270, '光敏电阻、LED灯、导线', 'son', 1);
+                addNode(350, 270, '电源→传感器→控制灯', 'son', 2);
+                addNode(550, 270, '黑暗时亮、明亮时灭', 'son', 3);
+            } else if (type === 'water') {
+                addNode(400, 50, '💧 问题：如何做一个雨水收集装置？', 'dad', null, true);
+                addNode(150, 150, '需要什么材料？', 'dad', 0);
+                addNode(350, 150, '水流怎么导向？', 'dad', 0);
+                addNode(550, 150, '怎么保证安全？', 'dad', 0);
+                addNode(150, 270, '收集桶、滤网、管道', 'son', 1);
+                addNode(350, 270, '屋檐→导流槽→管道', 'son', 2);
+                addNode(550, 270, '防滑、防溢出、固定牢', 'son', 3);
             }
             
             showToast('示例项目已加载');
@@ -1011,7 +1448,7 @@
             nodes = [];
             connections = [];
             nodeIdCounter = 0;
-            document.getElementById('treeCanvas').innerHTML = '<svg class="connections-svg" id="connectionsSvg"></svg>';
+            document.getElementById('treeCanvas').innerHTML = '<div class="tree-content" id="treeContent"><svg class="connections-svg" id="connectionsSvg"></svg></div>';
         }
         
         // 显示提示
@@ -1024,11 +1461,19 @@
         
         // 缩放功能（简化版）
         function zoomIn() {
-            showToast('放大功能开发中...');
+            canvasScale = Math.min(1.6, Math.round((canvasScale + 0.1) * 10) / 10);
+            applyCanvasZoom();
         }
         
         function zoomOut() {
-            showToast('缩小功能开发中...');
+            canvasScale = Math.max(0.6, Math.round((canvasScale - 0.1) * 10) / 10);
+            applyCanvasZoom();
+        }
+
+        function applyCanvasZoom() {
+            const content = document.getElementById('treeContent');
+            if (!content) return;
+            content.style.zoom = canvasScale;
         }
     </script>
 </body>
